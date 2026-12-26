@@ -142,7 +142,12 @@
 [data-cocktail="rompecolchon"] { --drink: #d9c488; }
 .cart-bar { display: flex; justify-content: flex-end; padding-top: .7rem; }
 .cart-bar button { border-radius: 999px; }
-.order-sheet { width: min(100%, 43rem); margin: auto; padding: clamp(1rem, 3vw, 2rem); }
+[data-screen="cart"] {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 2 * var(--gap));
+}
+.order-sheet { width: min(100%, 43rem); margin-inline: auto; padding: clamp(1rem, 3vw, 2rem); }
 .cart-line {
   display: flex;
   flex-wrap: wrap;
@@ -156,6 +161,30 @@
 #order-form { display: grid; gap: .65rem; }
 #order-form label { font: italic 650 1.65rem/1.12 var(--expressive); }
 #guest-name { width: 100%; }
+.tip-note {
+  margin-top: 1rem;
+  padding: .6rem .85rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--olive-light);
+  text-align: center;
+}
+.tip-note h2 {
+  color: var(--olive-dark);
+  font: italic 700 1.7rem/1.1 var(--expressive);
+}
+.tip-note p { margin-top: .2rem; font-size: .95rem; }
+.tip-illustration {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: .35rem;
+}
+.tip-illustration img {
+  display: block;
+  width: min(100%, 180px);
+  height: auto;
+}
 @media (orientation: portrait) and (max-width: 950px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cocktail-media { height: clamp(88px, 12vh, 145px); }
@@ -166,4 +195,22 @@
 @media (orientation: landscape) and (max-height: 820px) {
   .cocktail-media { height: clamp(76px, 12vh, 102px); }
   .menu-heading .wordmark { font-size: 2.65rem; }
+}
+@media (orientation: landscape) and (min-width: 950px) {
+  [data-screen="cart"] { position: relative; }
+  .order-sheet { width: min(39rem, 66%); padding: clamp(1rem, 2vw, 1.5rem); }
+  #cart-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: .85rem;
+  }
+  .cart-line { gap: .3rem .5rem; padding-block: .35rem; }
+  .cart-name { flex-basis: 100%; font-size: .9rem; }
+  .cart-line .danger { margin-left: auto; font-size: .85rem; }
+  .tip-illustration { position: absolute; right: 0; bottom: 0; padding: 0; }
+  .tip-illustration img { width: min(16vw, 180px); }
+}
+@media (orientation: portrait) and (min-width: 700px) {
+  .cart-line { padding-block: .45rem; }
+  .order-sheet { padding-block: 1.15rem; }
 }
