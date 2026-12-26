@@ -9,7 +9,7 @@
       "name": "El Lengüetazo",
       "flavor": "Lulo y hierbabuena",
       "phrase": "Fresquito por fuera, calenturiento por dentro.",
-      "image": null,
+      "image": "/static/assets/cocteles/lenguetazo.jpg",
       "ingredients": [
         { "name": "Viche tropical", "amount_ml": 25 },
         { "name": "Jugo natural de lulo", "amount_ml": 55 },
@@ -24,7 +24,7 @@
       "flavor": "Maracuyá y agua de coco",
       "phrase": "La leche es de coco, las malas intenciones son suyas.",
       "phrase_provisional": true,
-      "image": null,
+      "image": "/static/assets/cocteles/lechero.jpg",
       "ingredients": [
         { "name": "Viche de coco", "amount_ml": 25 },
         { "name": "Jugo natural de maracuyá", "amount_ml": 55 },
@@ -38,7 +38,7 @@
       "name": "El Rapidín",
       "flavor": "Piña y limón",
       "phrase": "Este no da guayabo, da guayarola.",
-      "image": null,
+      "image": "/static/assets/cocteles/rapidin.jpg",
       "ingredients": [
         { "name": "Tomaseca", "amount_ml": 15 },
         { "name": "Viche tropical", "amount_ml": 10 },
@@ -52,7 +52,7 @@
       "name": "La Moradita",
       "flavor": "Mora y naranja",
       "phrase": "Lo morado es por la mora, no por la falta de uso.",
-      "image": null,
+      "image": "/static/assets/cocteles/moradita.jpg",
       "ingredients": [
         { "name": "Tomaseca", "amount_ml": 15 },
         { "name": "Viche de Jamaica", "amount_ml": 10 },
@@ -66,7 +66,7 @@
       "name": "El Tumbacalzón",
       "flavor": "Mandarina y maracuyá",
       "phrase": "Se sirve con hielo, pero se disfruta sin ropa.",
-      "image": null,
+      "image": "/static/assets/cocteles/tumbacalzon.jpg",
       "ingredients": [
         { "name": "Curao", "amount_ml": 15 },
         { "name": "Viche tropical", "amount_ml": 10 },
@@ -80,7 +80,7 @@
       "name": "El Rompecolchón",
       "flavor": "Piña y jengibre",
       "phrase": "Para estrenar matrimonio y acabar colchón.",
-      "image": null,
+      "image": "/static/assets/cocteles/rompecolchon.jpg",
       "ingredients": [
         { "name": "Curao", "amount_ml": 25 },
         { "name": "Jugo natural de piña", "amount_ml": 55 },
