@@ -5,9 +5,11 @@ import { browserStorage, createStore } from "./store.js";
 import { createSubmitter } from "./submission.js";
 import { render, renderConfirmation, renderError, renderSending } from "./view.js";
 
-const CONFIRMATION_MS = 8000;
+const CONFIRMATION_MS = 15000;
+const MENU_IDLE_MS = 15000;
 let catalog = { cocktails: [] };
 let returnTimer;
+let menuIdleTimer;
 
 const store = createStore(browserStorage, () => render(catalog, store.state, store.total()));
 
@@ -31,11 +33,20 @@ const submitter = createSubmitter({
   },
 });
 
+function resetMenuIdleTimer() {
+  clearTimeout(menuIdleTimer);
+  if (store.state.screen !== "menu") return;
+  menuIdleTimer = setTimeout(() => {
+    if (store.state.screen === "menu") store.show("welcome");
+  }, MENU_IDLE_MS);
+}
+
 function backToMenu() {
   clearTimeout(returnTimer);
   renderError("");
   store.show("menu");
   window.scrollTo(0, 0);
+  resetMenuIdleTimer();
 }
 
 bindActions(document.body, {
@@ -46,6 +57,10 @@ bindActions(document.body, {
   remove: ({ id }) => store.change(id, -1),
   delete: ({ id }) => store.change(id, -Infinity),
 });
+
+for (const event of ["pointerdown", "click", "keydown", "scroll"]) {
+  window.addEventListener(event, resetMenuIdleTimer, { passive: true });
+}
 
 $("#guest-name").addEventListener("input", (event) => store.setName(event.target.value));
 $("#order-form").addEventListener("submit", (event) => {

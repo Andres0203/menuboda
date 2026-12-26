@@ -11,11 +11,11 @@ function stepper(id, quantity, name) {
   );
 }
 
-export function render(catalog, { screen, quantities }, total) {
-  for (const section of document.querySelectorAll("[data-screen]")) {
-    section.hidden = section.dataset.screen !== screen;
-  }
-  $("#cocktail-list").replaceChildren(...catalog.cocktails.map((c) =>
+let displayedCatalog;
+
+function renderCocktails(list, catalog) {
+  if (displayedCatalog === catalog) return;
+  list.replaceChildren(...catalog.cocktails.map((c) =>
     el("li", { class: "cocktail", "data-cocktail": c.id },
       el("div", { class: "cocktail-media" },
         c.image
@@ -28,8 +28,24 @@ export function render(catalog, { screen, quantities }, total) {
       el("h2", { text: c.name }),
       el("p", { class: "flavor", text: c.flavor }),
       el("p", { class: "phrase", text: c.phrase }),
-      stepper(c.id, quantities[c.id] || 0, c.name),
+      stepper(c.id, 0, c.name),
     )));
+  displayedCatalog = catalog;
+}
+
+export function render(catalog, { screen, quantities }, total) {
+  for (const section of document.querySelectorAll("[data-screen]")) {
+    section.hidden = section.dataset.screen !== screen;
+  }
+  const list = $("#cocktail-list");
+  renderCocktails(list, catalog);
+  for (const card of list.children) {
+    const quantity = quantities[card.dataset.cocktail] || 0;
+    const output = $(".quantity", card);
+    if (output.textContent !== String(quantity)) output.textContent = quantity;
+    $('[data-action="remove"]', card).disabled = !quantity;
+  }
+
 
   const inCart = catalog.cocktails.filter((c) => quantities[c.id]);
   $("#cart-list").replaceChildren(...inCart.map((c) =>
