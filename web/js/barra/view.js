@@ -19,7 +19,11 @@ const button = (action, order, text, extra = {}) =>
   el("button", { type: "button", "data-action": action, "data-order": order.id, text, ...extra });
 
 function header(order) {
-  return el("h3", { class: "order-title", text: `#${order.id} · ${order.guest_name} · ${time(order.created_at)}` });
+  return el("header", { class: "order-heading" },
+    el("span", { class: "order-number", text: `#${order.id}` }),
+    el("h3", { class: "order-title", text: order.guest_name }),
+    el("time", { datetime: order.created_at, text: time(order.created_at) }),
+  );
 }
 
 function activeOrder(order) {
@@ -27,11 +31,20 @@ function activeOrder(order) {
   const lines = order.items.map((item) => {
     const prepared = (value, label, disabled, aria) => button("prepared", order, label, {
       "data-id": item.cocktail_id, "data-value": value, disabled, "aria-label": aria });
-    return el("li", { class: item.prepared === item.quantity ? "line done" : "line" },
-      el("span", { class: "line-name", text: `${item.quantity} × ${nameOf(item.cocktail_id)}` }),
+    const complete = item.prepared === item.quantity;
+    const name = nameOf(item.cocktail_id);
+    return el("li", { class: complete ? "line done" : "line" },
+      el("button", { type: "button", "data-action": "prepared", "data-order": order.id,
+        class: "prep-check", role: "checkbox",
+        "aria-checked": complete ? "true" : item.prepared ? "mixed" : "false",
+        "aria-label": `Marcar toda la línea de ${name} como preparada`,
+        "data-id": item.cocktail_id, "data-value": complete ? 0 : item.quantity,
+      }, el("span", { "aria-hidden": "true", text: complete ? "✓" : item.prepared ? "−" : "" })),
+      el("strong", { class: "line-quantity", text: `${item.quantity}×` }),
+      el("span", { class: "line-name", text: name }),
       el("span", { class: "stepper" },
         prepared(item.prepared - 1, "−", item.prepared === 0, "Desmarcar una preparada"),
-        el("output", { text: `${item.prepared}/${item.quantity} listas` }),
+        el("output", { "aria-label": "Cantidad preparada", text: `${item.prepared}/${item.quantity} listas` }),
         prepared(item.prepared + 1, "+", item.prepared === item.quantity, "Marcar una preparada"),
       ),
       button("recipe", order, "Receta", { "data-id": item.cocktail_id }),
@@ -74,7 +87,7 @@ function tally(counts) {
 export function render(state) {
   $("#count-queued").textContent = state.counts.queued;
   $("#count-preparing").textContent = state.counts.preparing;
-  $("#count-served").textContent = state.counts.served;
+  $("#count-served").textContent = state.served_drinks;
   $("#served-drinks").textContent = state.served_drinks;
   $("#active-order").replaceChildren(...activeOrder(state.active));
   $("#queue").replaceChildren(...state.queue.map(queued));
@@ -93,6 +106,7 @@ export function showRecipe(id) {
   $("#recipe-ingredients").replaceChildren(...cocktail.ingredients.map((i) =>
     el("li", { text: [i.amount_ml !== null && `${i.amount_ml} ml`, i.name, i.note && `(${i.note})`]
       .filter(Boolean).join(" ") })));
+  $("#recipe-select").closest("details").open = false;
   $("#recipe-dialog").showModal();
 }
 

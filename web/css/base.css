@@ -1,26 +1,83 @@
-/* Presentación provisional y reemplazable. Tokens en :root. */
+@font-face {
+  font-family: "Alex Brush";
+  src: url("../assets/fonts/alexbrush/AlexBrush-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url("../assets/fonts/montserrat/Montserrat%5Bwght%5D.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
-  --bg: #ffffff;
-  --text: #1c1c1c;
-  --muted: #5f5f5f;
-  --border: #c9c9c9;
-  --accent: #14532d;
-  --accent-text: #ffffff;
-  --danger: #a11d1d;
-  --radius: 8px;
-  --gap: 1rem;
+  --cream: #F7F7F2;
+  --olive-light: #E4E7DC;
+  --olive: #6B7456;
+  --olive-dark: #4C543B;
+  --text: #383B33;
+  --danger: #6E5648;
+  --warning: #C49A3A;
+  --border: rgb(76 84 59 / 17%);
+  --glass: rgb(255 255 255 / 62%);
+  --shadow: 0 10px 28px rgb(76 84 59 / 9%);
+  --radius: 22px;
+  --gap: clamp(.75rem, 2vw, 1.5rem);
+  --expressive: "Cormorant Garamond", Georgia, serif;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; padding: var(--gap); background: var(--bg); color: var(--text);
-       font: 1.1rem/1.45 -apple-system, system-ui, sans-serif; }
-ul, ol { list-style: none; padding: 0; }
-button, input, select { font: inherit; min-height: 44px; padding: 0.4rem 0.9rem;
-       border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: inherit; }
-button { touch-action: manipulation; cursor: pointer; }
-button:disabled { opacity: 0.4; cursor: default; }
-button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+body {
+  margin: 0;
+  padding: var(--gap);
+  color: var(--text);
+  background: var(--cream);
+  font: 500 1rem/1.45 Montserrat, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, p, dl { margin: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+button, input, select {
+  color: inherit;
+  font: inherit;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--glass);
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  font-weight: 650;
+  box-shadow: inset 0 1px rgb(255 255 255 / 65%), 0 3px 10px rgb(76 84 59 / 8%);
+  transition: transform .2s, background-color .2s;
+}
+button:enabled:active { transform: scale(.97); }
+button:disabled { opacity: .46; cursor: default; }
+button.primary {
+  color: var(--cream);
+  background: linear-gradient(155deg, rgb(107 116 86 / 92%), var(--olive-dark));
+  border-color: var(--olive);
+}
 button.danger { color: var(--danger); border-color: var(--danger); }
-.stepper { display: inline-flex; align-items: center; gap: 0.5rem; }
-.stepper button { min-width: 44px; }
-.error { color: var(--danger); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--olive-dark); outline-offset: 3px; }
+.stepper { display: inline-flex; align-items: center; gap: .35rem; }
+.stepper button { width: 44px; padding: 0; font-size: 1.2rem; }
+.stepper output { min-width: 1.7rem; text-align: center; font-variant-numeric: tabular-nums; }
+.error { color: var(--danger); font-weight: 650; }
+.wordmark {
+  color: var(--olive);
+  font: 400 clamp(2.4rem, 5vw, 4rem)/.98 "Alex Brush", cursive;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

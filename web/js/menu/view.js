@@ -17,7 +17,14 @@ export function render(catalog, { screen, quantities }, total) {
   }
   $("#cocktail-list").replaceChildren(...catalog.cocktails.map((c) =>
     el("li", { class: "cocktail", "data-cocktail": c.id },
-      c.image && el("img", { class: "cocktail-image", src: c.image, alt: "" }),
+      el("div", { class: "cocktail-media" },
+        c.image
+          ? el("img", { class: "cocktail-image", src: c.image, alt: "" })
+          : el("div", { class: "photo-placeholder" },
+              el("span", { class: "glass", "aria-hidden": "true" }),
+              el("span", { class: "photo-label", text: "Foto pendiente" }),
+            ),
+      ),
       el("h2", { text: c.name }),
       el("p", { class: "flavor", text: c.flavor }),
       el("p", { class: "phrase", text: c.phrase }),
@@ -29,12 +36,13 @@ export function render(catalog, { screen, quantities }, total) {
     el("li", { class: "cart-line", "data-cocktail": c.id },
       el("span", { class: "cart-name", text: c.name }),
       stepper(c.id, quantities[c.id], c.name),
-      el("button", { type: "button", "data-action": "delete", "data-id": c.id, text: "Eliminar" }),
+      el("button", { type: "button", "data-action": "delete", "data-id": c.id, class: "danger", text: "Eliminar" }),
     )));
   $("#cart-empty").hidden = inCart.length > 0;
   $("#submit-order").disabled = !inCart.length;
   $("#open-cart").disabled = !total;
   $("#cart-total").textContent = total;
+  $("#order-total").textContent = total;
 }
 
 export function renderSending(attempts) {

@@ -14,13 +14,19 @@
 
   <main>
     <section data-screen="welcome" hidden>
-      <h1>Entre Viches</h1>
-      <p>La celebración de Aleja y Juanse</p>
+      <h1 class="wordmark">Entre Viches</h1>
+      <p class="wedding">Aleja y Juanse • Nuestra boda</p>
+      <div class="portraits">
+        <img src="/static/assets/boda/aleja.webp" alt="Aleja">
+        <img src="/static/assets/boda/haru.webp" alt="Haru" class="haru">
+        <img src="/static/assets/boda/juanse.webp" alt="Juanse">
+      </div>
+      <p class="toast">El amor es eterno, la sobriedad es opcional.</p>
       <button type="button" class="primary" data-action="start">Ver la carta</button>
     </section>
 
     <section data-screen="menu" hidden>
-      <h1>Carta</h1>
+      <header class="menu-heading"><span class="wordmark">Entre Viches</span><h1>Carta de cócteles</h1></header>
       <ul id="cocktail-list" class="cards"></ul>
       <div class="cart-bar">
         <button type="button" id="open-cart" class="primary" data-action="cart">
@@ -30,16 +36,19 @@
     </section>
 
     <section data-screen="cart" hidden>
-      <h1>Tu pedido</h1>
+      <header class="menu-heading"><span class="wordmark">Entre Viches</span><h1>Tu pedido</h1></header>
+      <div class="order-sheet">
       <ul id="cart-list"></ul>
       <p id="cart-empty">Todavía no has elegido nada.</p>
+      <p class="total">Total de cócteles <strong id="order-total">0</strong></p>
       <form id="order-form" novalidate>
-        <label for="guest-name">Tu nombre</label>
+        <label for="guest-name">¿A quién le vamos a dar gusto?</label>
         <input id="guest-name" name="guest_name" maxlength="40" autocomplete="off" required>
         <p id="form-error" class="error" role="alert" hidden></p>
-        <button type="submit" id="submit-order" class="primary">Enviar pedido</button>
+        <button type="submit" id="submit-order" class="primary">¡Dale hasta el fondo!</button>
         <button type="button" data-action="menu">Volver a la carta</button>
       </form>
+      </div>
     </section>
 
     <section data-screen="sending" hidden>
@@ -48,7 +57,9 @@
     </section>
 
     <section data-screen="confirmation" hidden>
+      <img class="haru-celebra" src="/static/assets/boda/haru-celebra.webp" alt="">
       <h1>¡Pedido recibido!</h1>
+      <p class="toast">El bartender ya te está dando gusto.</p>
       <p><span id="confirm-name"></span>, tu comanda es la número <strong id="confirm-number"></strong>.</p>
       <button type="button" class="primary" data-action="menu">Volver a la carta</button>
     </section>

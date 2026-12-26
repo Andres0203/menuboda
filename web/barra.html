@@ -10,20 +10,23 @@
   <script type="module" src="/static/js/barra/main.js"></script>
 </head>
 <body class="page-barra">
-  <header>
-    <h1>Barra</h1>
+  <header class="bar-header">
+    <div><h1 class="wordmark">Entre Viches</h1><p class="bar-label">Barra del bartender</p></div>
     <p id="connection" role="status"></p>
-    <button type="button" id="sound" data-action="sound">Activar sonido</button>
-    <label>Recetario
-      <select id="recipe-select"><option value="">Elegir cóctel…</option></select>
-    </label>
+    <dl class="counters">
+      <div><dt>En cola</dt><dd id="count-queued">0</dd></div>
+      <div><dt>En preparación</dt><dd id="count-preparing">0</dd></div>
+      <div><dt>Cócteles servidos</dt><dd id="count-served">0</dd></div>
+    </dl>
   </header>
 
-  <dl class="counters">
-    <div><dt>En cola</dt><dd id="count-queued">0</dd></div>
-    <div><dt>Preparando</dt><dd id="count-preparing">0</dd></div>
-    <div><dt>Servidos</dt><dd id="count-served">0</dd></div>
-  </dl>
+  <div class="bar-tools">
+    <details class="recipe-picker">
+      <summary>Recetario</summary>
+      <select id="recipe-select" aria-label="Cóctel del recetario"><option value="">Elegir cóctel…</option></select>
+    </details>
+    <button type="button" id="sound" data-action="sound">Activar sonido</button>
+  </div>
 
   <p id="notice" class="error" role="alert" hidden></p>
 
@@ -33,15 +36,15 @@
       <div id="active-order"></div>
     </section>
 
-    <section aria-labelledby="pending-heading">
-      <h2 id="pending-heading">Pendiente por cóctel</h2>
-      <ul id="pending-summary" class="tally"></ul>
-    </section>
-
     <section aria-labelledby="queue-heading">
       <h2 id="queue-heading">Cola</h2>
       <ol id="queue"></ol>
       <p id="queue-empty">La cola está vacía.</p>
+    </section>
+
+    <section aria-labelledby="pending-heading">
+      <h2 id="pending-heading">Pendiente por cóctel</h2>
+      <ul id="pending-summary" class="tally"></ul>
     </section>
 
     <section aria-labelledby="served-heading">
