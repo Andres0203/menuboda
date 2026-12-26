@@ -1,0 +1,93 @@
+{
+  "glass": "Vaso alto",
+  "shared_ingredients": {
+    "ginger_ale": { "name": "Ginger ale", "amount_ml": null, "note": "cantidad por validar" }
+  },
+  "cocktails": [
+    {
+      "id": "lenguetazo",
+      "name": "El Lengüetazo",
+      "flavor": "Lulo y hierbabuena",
+      "phrase": "Fresquito por fuera, calenturiento por dentro.",
+      "image": null,
+      "ingredients": [
+        { "name": "Viche tropical", "amount_ml": 25 },
+        { "name": "Jugo natural de lulo", "amount_ml": 55 },
+        { "name": "Hierbabuena" },
+        { "ref": "ginger_ale" },
+        { "name": "Hielo" }
+      ]
+    },
+    {
+      "id": "lechero",
+      "name": "El Lechero",
+      "flavor": "Maracuyá y agua de coco",
+      "phrase": "La leche es de coco, las malas intenciones son suyas.",
+      "phrase_provisional": true,
+      "image": null,
+      "ingredients": [
+        { "name": "Viche de coco", "amount_ml": 25 },
+        { "name": "Jugo natural de maracuyá", "amount_ml": 55 },
+        { "name": "Agua de coco", "amount_ml": 40 },
+        { "ref": "ginger_ale" },
+        { "name": "Hielo" }
+      ]
+    },
+    {
+      "id": "rapidin",
+      "name": "El Rapidín",
+      "flavor": "Piña y limón",
+      "phrase": "Este no da guayabo, da guayarola.",
+      "image": null,
+      "ingredients": [
+        { "name": "Tomaseca", "amount_ml": 15 },
+        { "name": "Viche tropical", "amount_ml": 10 },
+        { "name": "Jugo natural de piña y limón", "amount_ml": 55 },
+        { "ref": "ginger_ale" },
+        { "name": "Hielo" }
+      ]
+    },
+    {
+      "id": "moradita",
+      "name": "La Moradita",
+      "flavor": "Mora y naranja",
+      "phrase": "Lo morado es por la mora, no por la falta de uso.",
+      "image": null,
+      "ingredients": [
+        { "name": "Tomaseca", "amount_ml": 15 },
+        { "name": "Viche de Jamaica", "amount_ml": 10 },
+        { "name": "Jugo natural de mora y naranja", "amount_ml": 55 },
+        { "ref": "ginger_ale" },
+        { "name": "Hielo" }
+      ]
+    },
+    {
+      "id": "tumbacalzon",
+      "name": "El Tumbacalzón",
+      "flavor": "Mandarina y maracuyá",
+      "phrase": "Se sirve con hielo, pero se disfruta sin ropa.",
+      "image": null,
+      "ingredients": [
+        { "name": "Curao", "amount_ml": 15 },
+        { "name": "Viche tropical", "amount_ml": 10 },
+        { "name": "Jugo natural de mandarina y maracuyá", "amount_ml": 55 },
+        { "ref": "ginger_ale" },
+        { "name": "Hielo" }
+      ]
+    },
+    {
+      "id": "rompecolchon",
+      "name": "El Rompecolchón",
+      "flavor": "Piña y jengibre",
+      "phrase": "Para estrenar matrimonio y acabar colchón.",
+      "image": null,
+      "ingredients": [
+        { "name": "Curao", "amount_ml": 25 },
+        { "name": "Jugo natural de piña", "amount_ml": 55 },
+        { "name": "Jengibre" },
+        { "ref": "ginger_ale" },
+        { "name": "Hielo" }
+      ]
+    }
+  ]
+}

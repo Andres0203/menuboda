@@ -1,0 +1,26 @@
+/* Presentación provisional y reemplazable. Tokens en :root. */
+:root {
+  --bg: #ffffff;
+  --text: #1c1c1c;
+  --muted: #5f5f5f;
+  --border: #c9c9c9;
+  --accent: #14532d;
+  --accent-text: #ffffff;
+  --danger: #a11d1d;
+  --radius: 8px;
+  --gap: 1rem;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: var(--gap); background: var(--bg); color: var(--text);
+       font: 1.1rem/1.45 -apple-system, system-ui, sans-serif; }
+ul, ol { list-style: none; padding: 0; }
+button, input, select { font: inherit; min-height: 44px; padding: 0.4rem 0.9rem;
+       border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: inherit; }
+button { touch-action: manipulation; cursor: pointer; }
+button:disabled { opacity: 0.4; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+button.danger { color: var(--danger); border-color: var(--danger); }
+.stepper { display: inline-flex; align-items: center; gap: 0.5rem; }
+.stepper button { min-width: 44px; }
+.error { color: var(--danger); font-weight: 600; }

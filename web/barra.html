@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Entre Viches · Barra</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/barra.css">
+  <script type="module" src="/static/js/barra/main.js"></script>
+</head>
+<body class="page-barra">
+  <header>
+    <h1>Barra</h1>
+    <p id="connection" role="status"></p>
+    <button type="button" id="sound" data-action="sound">Activar sonido</button>
+    <label>Recetario
+      <select id="recipe-select"><option value="">Elegir cóctel…</option></select>
+    </label>
+  </header>
+
+  <dl class="counters">
+    <div><dt>En cola</dt><dd id="count-queued">0</dd></div>
+    <div><dt>Preparando</dt><dd id="count-preparing">0</dd></div>
+    <div><dt>Servidos</dt><dd id="count-served">0</dd></div>
+  </dl>
+
+  <p id="notice" class="error" role="alert" hidden></p>
+
+  <main>
+    <section aria-labelledby="active-heading">
+      <h2 id="active-heading">Comanda activa</h2>
+      <div id="active-order"></div>
+    </section>
+
+    <section aria-labelledby="pending-heading">
+      <h2 id="pending-heading">Pendiente por cóctel</h2>
+      <ul id="pending-summary" class="tally"></ul>
+    </section>
+
+    <section aria-labelledby="queue-heading">
+      <h2 id="queue-heading">Cola</h2>
+      <ol id="queue"></ol>
+      <p id="queue-empty">La cola está vacía.</p>
+    </section>
+
+    <section aria-labelledby="served-heading">
+      <h2 id="served-heading">Bebidas servidas: <span id="served-drinks">0</span></h2>
+      <ul id="served-summary" class="tally"></ul>
+    </section>
+
+    <details>
+      <summary>Historial (<span id="history-count">0</span>)</summary>
+      <ul id="history"></ul>
+    </details>
+  </main>
+
+  <dialog id="recipe-dialog" aria-labelledby="recipe-title">
+    <h2 id="recipe-title"></h2>
+    <p id="recipe-meta"></p>
+    <ul id="recipe-ingredients"></ul>
+    <button type="button" data-action="close">Cerrar</button>
+  </dialog>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form" novalidate>
+      <h2 id="edit-title"></h2>
+      <label>Nombre <input id="edit-name" maxlength="40" autocomplete="off"></label>
+      <div id="edit-items"></div>
+      <p id="edit-error" class="error" role="alert" hidden></p>
+      <button type="submit" class="primary">Guardar cambios</button>
+      <button type="button" data-action="close">Descartar</button>
+    </form>
+  </dialog>
+</body>
+</html>

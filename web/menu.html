@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Entre Viches · Carta</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/menu.css">
+  <script type="module" src="/static/js/menu/main.js"></script>
+</head>
+<body class="page-menu">
+  <p id="loading" role="status">Conectando con la barra…</p>
+
+  <main>
+    <section data-screen="welcome" hidden>
+      <h1>Entre Viches</h1>
+      <p>La celebración de Aleja y Juanse</p>
+      <button type="button" class="primary" data-action="start">Ver la carta</button>
+    </section>
+
+    <section data-screen="menu" hidden>
+      <h1>Carta</h1>
+      <ul id="cocktail-list" class="cards"></ul>
+      <div class="cart-bar">
+        <button type="button" id="open-cart" class="primary" data-action="cart">
+          Ver mi pedido (<span id="cart-total">0</span>)
+        </button>
+      </div>
+    </section>
+
+    <section data-screen="cart" hidden>
+      <h1>Tu pedido</h1>
+      <ul id="cart-list"></ul>
+      <p id="cart-empty">Todavía no has elegido nada.</p>
+      <form id="order-form" novalidate>
+        <label for="guest-name">Tu nombre</label>
+        <input id="guest-name" name="guest_name" maxlength="40" autocomplete="off" required>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <button type="submit" id="submit-order" class="primary">Enviar pedido</button>
+        <button type="button" data-action="menu">Volver a la carta</button>
+      </form>
+    </section>
+
+    <section data-screen="sending" hidden>
+      <p id="sending-status" role="status"></p>
+      <p id="sending-help" hidden>Si esto no avanza, avísale al bartender.</p>
+    </section>
+
+    <section data-screen="confirmation" hidden>
+      <h1>¡Pedido recibido!</h1>
+      <p><span id="confirm-name"></span>, tu comanda es la número <strong id="confirm-number"></strong>.</p>
+      <button type="button" class="primary" data-action="menu">Volver a la carta</button>
+    </section>
+  </main>
+</body>
+</html>
